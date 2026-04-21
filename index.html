@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange × Oakleaf Heating — Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bc-dark: #1a1f36;
+  --bc-navy: #232946;
+  --bc-blue: #0066FF;
+  --bc-blue-light: #3d8bfd;
+  --bc-cyan: #00C2CB;
+  --bc-green: #00C853;
+  --bc-orange: #FF6D00;
+  --bc-red: #FF3D57;
+  --bc-white: #ffffff;
+  --bc-gray-50: #f7f8fc;
+  --bc-gray-100: #eef0f6;
+  --bc-gray-200: #d8dce8;
+  --bc-gray-400: #9298b0;
+  --bc-gray-600: #5c6180;
+  --bc-gray-800: #2d3250;
+  --bc-radius: 16px;
+  --bc-radius-sm: 10px;
+  --bc-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  --bc-shadow-lg: 0 12px 48px rgba(0,0,0,0.1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bc-gray-50);
+  color: var(--bc-gray-800);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--bc-gray-100);
+  transition: box-shadow 0.3s;
+}
+.nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+.nav-inner {
+  max-width: 1140px; margin: 0 auto;
+  padding: 14px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo img { height: 32px; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  font-size: 13px; font-weight: 600; color: var(--bc-gray-600);
+  text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--bc-blue); }
+
+/* ── HERO ── */
+.hero {
+  position: relative; min-height: 520px;
+  background: linear-gradient(135deg, var(--bc-dark) 0%, #0d1b3e 40%, #0a2e5c 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 140px 32px 80px; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(0,194,203,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0,102,255,0.12) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content { position: relative; z-index: 2; max-width: 780px; text-align: center; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,194,203,0.12); border: 1px solid rgba(0,194,203,0.25);
+  border-radius: 50px; padding: 6px 18px;
+  font-size: 12px; font-weight: 600; color: var(--bc-cyan);
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 28px;
+  animation: fadeInDown 0.6s ease-out;
+}
+.hero-badge::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--bc-cyan); animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 56px); font-weight: 400;
+  color: var(--bc-white); line-height: 1.15; margin-bottom: 20px;
+  animation: fadeInUp 0.7s ease-out 0.1s both;
+}
+.hero h1 span {
+  background: linear-gradient(135deg, var(--bc-cyan), var(--bc-blue-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: 17px; color: rgba(255,255,255,0.6);
+  max-width: 580px; margin: 0 auto 36px;
+  animation: fadeInUp 0.7s ease-out 0.25s both;
+}
+.hero-stat-row {
+  display: flex; justify-content: center; gap: 48px;
+  animation: fadeInUp 0.7s ease-out 0.4s both;
+}
+.hero-stat { text-align: center; }
+.hero-stat .num { font-size: 32px; font-weight: 800; color: var(--bc-white); }
+.hero-stat .num em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--bc-cyan), var(--bc-green));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-stat .lbl {
+  font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.4);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;
+}
+@keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInDown { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SECTIONS ── */
+.section { max-width: 1140px; margin: 0 auto; padding: 80px 32px; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--bc-blue); margin-bottom: 12px;
+}
+.section-tag::before {
+  content: ''; width: 20px; height: 2px;
+  background: linear-gradient(90deg, var(--bc-blue), var(--bc-cyan)); border-radius: 2px;
+}
+.section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 3.5vw, 40px); font-weight: 400;
+  color: var(--bc-dark); line-height: 1.2; margin-bottom: 16px;
+}
+.section .subtitle { font-size: 16px; color: var(--bc-gray-600); max-width: 640px; margin-bottom: 48px; }
+
+/* ── EXEC CARDS ── */
+.exec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.exec-card {
+  background: var(--bc-white); border-radius: var(--bc-radius); padding: 32px;
+  border: 1px solid var(--bc-gray-100); box-shadow: var(--bc-shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.exec-card:hover { transform: translateY(-4px); box-shadow: var(--bc-shadow-lg); }
+.exec-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 20px;
+}
+.exec-icon.blue { background: rgba(0,102,255,0.08); }
+.exec-icon.cyan { background: rgba(0,194,203,0.08); }
+.exec-icon.green { background: rgba(0,200,83,0.08); }
+.exec-card h3 { font-size: 17px; font-weight: 700; color: var(--bc-dark); margin-bottom: 10px; }
+.exec-card p { font-size: 14px; color: var(--bc-gray-600); }
+
+/* ── COMPARISON TABLE ── */
+.table-wrap {
+  background: var(--bc-white); border-radius: var(--bc-radius);
+  border: 1px solid var(--bc-gray-100); box-shadow: var(--bc-shadow); overflow: hidden;
+}
+.comp-table { width: 100%; border-collapse: collapse; }
+.comp-table thead th {
+  padding: 18px 24px; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; text-align: left;
+}
+.comp-table thead th:first-child { color: var(--bc-gray-400); background: var(--bc-gray-50); }
+.comp-table thead th:nth-child(2) { color: var(--bc-red); background: rgba(255,61,87,0.04); }
+.comp-table thead th:nth-child(3) { color: var(--bc-green); background: rgba(0,200,83,0.04); }
+.comp-table tbody td {
+  padding: 18px 24px; font-size: 14px;
+  border-top: 1px solid var(--bc-gray-100); vertical-align: top;
+}
+.comp-table tbody td:first-child { font-weight: 600; color: var(--bc-dark); background: var(--bc-gray-50); width: 180px; }
+.comp-table tbody td:nth-child(2) { color: var(--bc-gray-600); background: rgba(255,61,87,0.015); }
+.comp-table tbody td:nth-child(3) { color: var(--bc-gray-800); background: rgba(0,200,83,0.015); }
+.comp-table tbody tr:hover td { background: rgba(0,102,255,0.02); }
+.tag-bad {
+  display: inline-block; background: rgba(255,61,87,0.08); color: var(--bc-red);
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-right: 4px;
+}
+.tag-good {
+  display: inline-block; background: rgba(0,200,83,0.08); color: var(--bc-green);
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-right: 4px;
+}
+
+/* ── WORKFLOW ── */
+.workflow { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 8px 0; }
+.wf-step {
+  flex: 1; min-width: 160px; text-align: center; padding: 28px 16px; position: relative;
+}
+.wf-step::after {
+  content: '→'; position: absolute; right: -8px; top: 50%; transform: translateY(-50%);
+  font-size: 20px; color: var(--bc-gray-200); font-weight: 700;
+}
+.wf-step:last-child::after { display: none; }
+.wf-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--bc-blue), var(--bc-cyan));
+  color: white; font-size: 14px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
+}
+.wf-step h4 { font-size: 14px; font-weight: 700; color: var(--bc-dark); margin-bottom: 6px; }
+.wf-step p { font-size: 12px; color: var(--bc-gray-400); line-height: 1.5; }
+
+/* ── IMPACT ── */
+.impact-banner {
+  background: linear-gradient(135deg, var(--bc-dark) 0%, #0d1b3e 100%);
+  border-radius: var(--bc-radius); padding: 56px 48px;
+  color: var(--bc-white); position: relative; overflow: hidden;
+}
+.impact-banner::before {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,194,203,0.1) 0%, transparent 70%);
+}
+.impact-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px; position: relative; z-index: 2;
+}
+.impact-item h4 { font-size: 13px; font-weight: 600; color: var(--bc-cyan); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.impact-item p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+.impact-item .big-num {
+  font-size: 44px; font-weight: 800;
+  background: linear-gradient(135deg, var(--bc-cyan), var(--bc-green));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1; margin-bottom: 8px;
+}
+
+/* ── BAR CHART ── */
+.chart-container {
+  background: var(--bc-white); border-radius: var(--bc-radius); padding: 36px;
+  border: 1px solid var(--bc-gray-100); box-shadow: var(--bc-shadow); margin-top: 32px;
+}
+.chart-title { font-size: 16px; font-weight: 700; color: var(--bc-dark); margin-bottom: 28px; }
+.bar-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.bar-label { width: 160px; flex-shrink: 0; font-size: 13px; font-weight: 600; color: var(--bc-gray-600); text-align: right; }
+.bar-track { flex: 1; height: 32px; background: var(--bc-gray-100); border-radius: 8px; overflow: hidden; }
+.bar-fill {
+  height: 100%; border-radius: 8px;
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 12px;
+  font-size: 12px; font-weight: 700; color: white;
+  transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); width: 0;
+}
+.bar-fill.animated { width: var(--target-width); }
+.bar-fill.before { background: linear-gradient(90deg, #ff6b6b, var(--bc-red)); }
+.bar-fill.after { background: linear-gradient(90deg, var(--bc-blue), var(--bc-cyan)); }
+
+/* ── ROI ── */
+.roi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.roi-card {
+  background: var(--bc-white); border-radius: var(--bc-radius); padding: 32px;
+  border: 1px solid var(--bc-gray-100); box-shadow: var(--bc-shadow);
+  text-align: center; transition: transform 0.3s;
+}
+.roi-card:hover { transform: translateY(-4px); }
+.roi-value { font-size: 40px; font-weight: 800; margin-bottom: 4px; }
+.roi-value.blue { color: var(--bc-blue); }
+.roi-value.cyan { color: var(--bc-cyan); }
+.roi-value.green { color: var(--bc-green); }
+.roi-value.orange { color: var(--bc-orange); }
+.roi-label { font-size: 14px; font-weight: 600; color: var(--bc-dark); margin-bottom: 8px; }
+.roi-desc { font-size: 13px; color: var(--bc-gray-400); line-height: 1.5; }
+
+/* ── CONTACT ── */
+.contact-section {
+  background: linear-gradient(135deg, var(--bc-dark), #0d1b3e);
+  border-radius: var(--bc-radius); padding: 48px;
+  display: flex; align-items: center; gap: 40px; color: white;
+}
+.contact-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--bc-blue), var(--bc-cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.contact-info h3 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.contact-role { font-size: 14px; color: var(--bc-cyan); font-weight: 600; margin-bottom: 12px; }
+.contact-details { display: flex; gap: 24px; flex-wrap: wrap; }
+.contact-details span { font-size: 13px; color: rgba(255,255,255,0.6); }
+.contact-details a { color: rgba(255,255,255,0.8); text-decoration: none; }
+.contact-details a:hover { color: var(--bc-cyan); }
+
+.footer { text-align: center; padding: 40px 32px; font-size: 12px; color: var(--bc-gray-400); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero { padding: 120px 24px 60px; }
+  .hero-stat-row { gap: 24px; flex-wrap: wrap; }
+  .section { padding: 48px 20px; }
+  .impact-banner { padding: 36px 24px; }
+  .comp-table { font-size: 13px; }
+  .comp-table thead th, .comp-table tbody td { padding: 12px 14px; }
+  .contact-section { flex-direction: column; text-align: center; padding: 36px 24px; }
+  .contact-details { justify-content: center; }
+  .workflow { flex-direction: column; }
+  .wf-step::after { display: none; }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange" />
+    </div>
+    <div class="nav-links">
+      <a href="#summary">Summary</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#impact">Impact</a>
+      <a href="#roi">ROI</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Tailored Proposal</div>
+    <h1>Transforming <span>Oakleaf Heating</span> with BigChange</h1>
+    <p>Move on from Joblogic's clunky workflows, broken search, and offshore support. Get a system your engineers will actually want to use — and an office team that isn't fighting the software every day.</p>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="num"><em>£10k+</em></div>
+        <div class="lbl">Recovered from Quote Chasing</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num"><em>24/7</em></div>
+        <div class="lbl">UK-Based Support</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num"><em>Zero</em></div>
+        <div class="lbl">Excel Spreadsheets Needed</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- EXECUTIVE SUMMARY -->
+<section class="section" id="summary">
+  <div class="reveal">
+    <div class="section-tag">Executive Summary</div>
+    <h2>Built for engineers who hate paperwork — and office teams who need speed</h2>
+    <p class="subtitle">Ross, Joe and Nikki — we heard you. Joblogic looks good on the surface but the back-end is tedious, the app frustrates your engineers, and the support leaves you on hold all day. BigChange is different.</p>
+  </div>
+  <div class="exec-grid">
+    <div class="exec-card reveal">
+      <div class="exec-icon blue">⚡</div>
+      <h3>Engineer-Friendly App</h3>
+      <p>Simple tap-through workflows. No more engineers going on "sabotage mode" because the app is too complicated. Accept job, complete worksheets, done. Even the most reluctant engineers get on board. You told us Fergus scored well on usability — BigChange delivers that same simplicity with the back-office power Fergus lacks.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div class="exec-icon cyan">🔧</div>
+      <h3>Worksheets You Can Edit Yourself</h3>
+      <p>Joblogic charges an "astronomical" amount to change a basic form. BigChange lets you edit every worksheet yourself — photo questions, yes/no, dropdowns, voice-to-text. Plus the full GASSAFE compliance pack (oil, LPG, 25+ forms) included during onboarding at no extra cost.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div class="exec-icon green">💷</div>
+      <h3>Automated Quote Chasing</h3>
+      <p>Your expired quotes are worth ~£5k each and you told us the success rate when you chase manually is "superb". BigChange automates that entirely — chasing at 15, 30, 60 days from your Oakleaf email, not a "no-reply@joblogic" that lands in junk.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE HEARD — In Your Words -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-tag">What We Heard</div>
+    <h2>The problems you're living with every day</h2>
+    <p class="subtitle">These aren't assumptions — these are the exact frustrations Joe and Nikki shared during our session, and how BigChange solves each one.</p>
+  </div>
+  <div style="display:grid;gap:20px;" class="reveal">
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">🗣️ What you said</div>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"I have to go into the job, then go into the visit, then delete it. I do that 20 times a day and I'm wasting my time. We wait until the end of the day and give engineers their jobs — but they want to know what they're doing all week."</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">✅ How BigChange fixes it</div>
+        <p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Drag & drop scheduling with unscheduled job buckets (PPM, Reactive, Call Outs). Move jobs back, reassign between engineers, or delete — all in one click. Give your team the full week view they're asking for.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">🗣️ What you said</div>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"If the engineer clicks complete instead of reattend, I can't recategorise it. Jobs just sit there. We use an Excel spreadsheet to cross-reference and I have to go back through and recategorise them as new jobs. Nothing happens until the customer chases us."</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">✅ How BigChange fixes it</div>
+        <p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Automatic follow-on jobs. If a further visit is needed, BigChange raises a new job automatically and drops it into an unscheduled bucket. No jobs fall through the cracks. No Excel cross-referencing needed. Add flags like "Awaiting Parts" or "Parts to Order" so everyone knows exactly where a job is in its journey.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">🗣️ What you said</div>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"12 CP reports can take an hour and a half to download. They're just labelled K Block, J Block, F Block with no names — we have to cross-reference appliances manually to figure out which is which."</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">✅ How BigChange fixes it</div>
+        <p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Reports are generated against specific assets and linked to job references. No anonymous block names. Bulk download available. CP15, CP16, CP17 records are all tied to the site, the appliance, and the job — ready to attach and send.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">🗣️ What you said</div>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"We've got managing agents for London properties but each site needs a different billing address. It doesn't work on Joblogic — when I transfer the invoice to Xero, I have to delete the billing address and type in the correct one."</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">✅ How BigChange fixes it</div>
+        <p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Parent, child and grandparent contacts. Define separate billing addresses per site, per managing agent, per council. Invoices are pushed to the right address automatically — no manual deletion and re-typing in Xero.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">🗣️ What you said</div>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"If they send Ross a picture on WhatsApp and Ross isn't in the next day, I'm saying 'can you send me the WhatsApps he sent you?' If it was on the job already, it's not a problem. But Joblogic doesn't notify us when photos are uploaded."</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">✅ How BigChange fixes it</div>
+        <p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Photos uploaded by engineers are logged against the job and the office is notified immediately. Built-in messaging between office and field replaces most WhatsApp usage. No more "can you forward me those photos?" — everything lives on the job.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">🗣️ What you said</div>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"Joblogic's no-reply address is our main issue. Our invoices and quotes weren't getting to the recipient — a lot of customers would say they hadn't received them. We had to explore every single one. It's the reason we started looking."</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">✅ How BigChange fixes it</div>
+        <p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Every email sent from BigChange comes from your Oakleaf email domain — quotes, invoices, service reminders, customer satisfaction surveys. No more no-reply addresses. No more chasing customers who didn't receive emails that landed in junk.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">🗣️ What you said</div>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"With Joblogic, changing a basic worksheet costs an astronomical amount. You can make your own but it's proper coding, which we don't do. So we just use their templates."</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">✅ How BigChange fixes it</div>
+        <p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">You edit worksheets yourself — no coding. Add photo questions, yes/no, dropdowns, free text. Change wording on the fly. Full GASSAFE compliance pack (oil, LPG, 25+ forms) included in onboarding. Engineers can also use voice-to-text for write-ups — helpful for anyone with dyslexia.</p>
+      </div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">🗣️ What you said</div>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"Joblogic's vehicle tracking is app-based. In a couple of weeks the engineers found ways of turning it off. They'd leave the phone, 'forget' to take it — then they'd disappear."</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">✅ How BigChange fixes it</div>
+        <p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Hardwired vehicle trackers — not app-based. Can't be turned off, unplugged, or left behind. Included free of charge. Also calculates travel time between jobs, travel costs per job, and can send ETA alerts to your customers.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="section" id="comparison">
+  <div class="reveal">
+    <div class="section-tag">Key Benefits</div>
+    <h2>Joblogic vs. BigChange — side by side</h2>
+    <p class="subtitle">Based on the specific problems you raised during our demo session.</p>
+  </div>
+  <div class="table-wrap reveal">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>⚠️ Joblogic Today</th>
+          <th>✅ With BigChange</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Scheduling</td>
+          <td><span class="tag-bad">Clunky</span> Can't easily drag & drop. Must delete every visit individually. Filter settings revert 5× a day. Jobs can't be moved back to unscheduled</td>
+          <td><span class="tag-good">Drag & Drop</span> Visual schedule board with drag & drop. Move jobs between engineers or back to unscheduled buckets (PPM, Reactive, Call Outs) in one click</td>
+        </tr>
+        <tr>
+          <td>Engineer App</td>
+          <td><span class="tag-bad">Hated</span> "Not one thing on it that I've thought is good" — Joe. Engineers find it tedious, can't go back if they make mistakes, one engineer went on a "sabotage path"</td>
+          <td><span class="tag-good">Simple</span> Clean tap-through workflow: Accept → Complete worksheets → Done. Engineers of all tech levels can use it. Built-in support line — they call BigChange, not you</td>
+        </tr>
+        <tr>
+          <td>Quoting & Follow-up</td>
+          <td><span class="tag-bad">Manual</span> Expired quotes tracked on a separate Excel spreadsheet. Manual chasing when you remember. Emails from Joblogic land in junk folders</td>
+          <td><span class="tag-good">Automated</span> Automatic chase emails at intervals you set (15, 30, 60 days). Sent from your Oakleaf email — no junk folder issues. Acceptance links with quote options (A/B/C)</td>
+        </tr>
+        <tr>
+          <td>Reporting & CP Records</td>
+          <td><span class="tag-bad">Slow</span> Downloading 12 CP reports takes 1.5 hours. Reports have no building names — must cross-reference appliances manually to identify which is which</td>
+          <td><span class="tag-good">Fast</span> Reports generated against specific assets and jobs. Bulk download capability. All linked to the site, the asset, and the job reference — no guesswork</td>
+        </tr>
+        <tr>
+          <td>Invoicing & Xero</td>
+          <td><span class="tag-bad">Tedious</span> Invoices created in Joblogic then transferred to Xero. Reports downloaded, saved to OneDrive, then dragged into Xero manually. Tiny text box for write-ups</td>
+          <td><span class="tag-good">Integrated</span> Quote → Job → Invoice in one flow. Xero integration for seamless export. Full-size text fields for write-ups. Templates with your branding — no copy/paste from Word</td>
+        </tr>
+        <tr>
+          <td>Support</td>
+          <td><span class="tag-bad">Offshore</span> Spent an entire day on hold across 5 technicians. Tickets closed without resolution. "Can I close this ticket?" is all they care about</td>
+          <td><span class="tag-good">UK-Based</span> 24/7 phone support from Leeds HQ. Call and speak to a real person immediately. Engineers can call direct from the app — no need to ring the office first</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TRANSFORMATION IMPACT -->
+<section class="section" id="impact">
+  <div class="reveal">
+    <div class="section-tag">Transformation Impact</div>
+    <h2>How BigChange transforms Oakleaf's day-to-day</h2>
+    <p class="subtitle">From quoting to scheduling to invoicing — every step gets faster, simpler, and connected.</p>
+  </div>
+
+  <!-- Workflow -->
+  <div class="table-wrap reveal" style="padding:20px; margin-bottom:32px;">
+    <div style="font-size:14px; font-weight:700; color:var(--bc-dark); padding:12px 16px;">Your New Workflow — Quote to Cash</div>
+    <div class="workflow">
+      <div class="wf-step">
+        <div class="wf-num">1</div>
+        <h4>Quote</h4>
+        <p>Pre-defined items or manual. Multi-option quotes with acceptance links</p>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num">2</div>
+        <h4>Auto-Chase</h4>
+        <p>Expired quotes chased automatically from your Oakleaf email</p>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num">3</div>
+        <h4>Accepted → Job</h4>
+        <p>One click converts accepted quote to a job. You're notified instantly</p>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num">4</div>
+        <h4>Schedule</h4>
+        <p>Drag & drop from unscheduled bucket to the right engineer</p>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num">5</div>
+        <h4>Complete</h4>
+        <p>Engineer follows simple workflow. Photos, CP reports, signatures — all in-app</p>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num">6</div>
+        <h4>Invoice</h4>
+        <p>Auto-raised from job. Pushed to Xero. Sent to customer with your branding</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Impact stats -->
+  <div class="impact-banner reveal">
+    <div class="impact-grid">
+      <div class="impact-item">
+        <div class="big-num">60%</div>
+        <h4>Less Admin Time</h4>
+        <p>No more downloading CP reports for 1.5 hours, no Excel cross-referencing, no copy/paste between Word and Joblogic.</p>
+      </div>
+      <div class="impact-item">
+        <div class="big-num">£10k+</div>
+        <h4>Revenue Recovered</h4>
+        <p>Automated quote chasing at ~£5k average quote value. Just 2 extra accepted quotes per month = significant revenue.</p>
+      </div>
+      <div class="impact-item">
+        <div class="big-num">0</div>
+        <h4>Spreadsheets Needed</h4>
+        <p>Quotes to chase, job recategorisation, training matrix — all replaced by BigChange's built-in tracking, flags, and alerts.</p>
+      </div>
+      <div class="impact-item">
+        <div class="big-num">24/7</div>
+        <h4>UK Support</h4>
+        <p>Phone answered by a real person in Leeds. Engineers call direct from the app. No tickets. No fobbing off. No "can I close this?"</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ROI SNAPSHOT -->
+<section class="section" id="roi">
+  <div class="reveal">
+    <div class="section-tag">ROI Snapshot</div>
+    <h2>The real value for Oakleaf</h2>
+    <p class="subtitle">These aren't generic numbers — they're based on what you told us about your average quote values, your daily admin time, and where you're currently losing revenue.</p>
+  </div>
+  <div class="roi-grid">
+    <div class="roi-card reveal">
+      <div class="roi-value blue">2+ hrs</div>
+      <div class="roi-label">Saved Daily on Admin</div>
+      <div class="roi-desc">No more deleting visits one by one (20× a day), downloading CP reports for 90 minutes, copying write-ups between Word and Joblogic, or re-typing billing addresses in Xero</div>
+    </div>
+    <div class="roi-card reveal">
+      <div class="roi-value cyan">£10k+</div>
+      <div class="roi-label">Monthly Revenue Recovered</div>
+      <div class="roi-desc">You told us your average quote is ~£5k and quote chasing success rate has been "superb". Automating this means no more quotes slipping through the cracks — even when you're too busy to chase</div>
+    </div>
+    <div class="roi-card reveal">
+      <div class="roi-value green">100%</div>
+      <div class="roi-label">Engineer Buy-In</div>
+      <div class="roi-desc">Your engineers rated Fergus highly for usability — BigChange delivers that same simplicity with the back-office depth you need. Plus direct support so they call us, not you</div>
+    </div>
+    <div class="roi-card reveal">
+      <div class="roi-value orange">Future Proof</div>
+      <div class="roi-label">Built to Scale</div>
+      <div class="roi-desc">Skillset tracking, SLA management for contracts, certification expiry alerts, asset registers, and vehicle checks that actually get enforced — ready for when you can't manage it all mentally</div>
+    </div>
+  </div>
+
+  <!-- Value add callout -->
+  <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);margin-top:32px;" class="reveal">
+    <div style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:20px;">Additional value you'll get from day one</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,102,255,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">🏷️</div>
+        <div><strong style="font-size:13px;color:var(--bc-dark);">Job Flags & Status Tracking</strong><p style="font-size:12px;color:var(--bc-gray-400);margin-top:4px;">Tag jobs as "Awaiting Parts", "Parts to Order", "Follow-up Required". Everyone sees the status. No jobs get forgotten.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,194,203,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">💬</div>
+        <div><strong style="font-size:13px;color:var(--bc-dark);">Internal Notes & Tagging</strong><p style="font-size:12px;color:var(--bc-gray-400);margin-top:4px;">Tag Ross on a note, he gets an email and an in-app notification. No more "did you see that WhatsApp?" Knowledge stays on the system, not in someone's chat history.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,200,83,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">📋</div>
+        <div><strong style="font-size:13px;color:var(--bc-dark);">Contract & SLA Management</strong><p style="font-size:12px;color:var(--bc-gray-400);margin-top:4px;">Set 24-hour call-out SLAs per customer. The system alerts you if a job is being scheduled outside the agreed response time.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:8px;background:rgba(255,109,0,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">🔧</div>
+        <div><strong style="font-size:13px;color:var(--bc-dark);">Skillset & Certification Alerts</strong><p style="font-size:12px;color:var(--bc-gray-400);margin-top:4px;">Track Gas Safe, oil qualifications and more. Get alerted months before expiry. The system prevents scheduling an engineer to a job they're not qualified for.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,102,255,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">🚐</div>
+        <div><strong style="font-size:13px;color:var(--bc-dark);">Hardwired Vehicle Tracking</strong><p style="font-size:12px;color:var(--bc-gray-400);margin-top:4px;">Included free. Can't be turned off like Joblogic's app-based tracking. Calculates travel time and cost per job, and sends customer ETA alerts.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,194,203,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">🔁</div>
+        <div><strong style="font-size:13px;color:var(--bc-dark);">Forced Vehicle Checks</strong><p style="font-size:12px;color:var(--bc-gray-400);margin-top:4px;">Set to 7 days — engineers can't start a job until the check is done. No dismissible notifications. No relying on them to remember.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,200,83,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">🔔</div>
+        <div><strong style="font-size:13px;color:var(--bc-dark);">Automated Service Reminders</strong><p style="font-size:12px;color:var(--bc-gray-400);margin-top:4px;">Annual boiler service reminders sent automatically from your Oakleaf email — with an acceptance link so customers can book in with one click. Repeat revenue on autopilot.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:8px;background:rgba(255,109,0,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">⭐</div>
+        <div><strong style="font-size:13px;color:var(--bc-dark);">Trustpilot Review Automation</strong><p style="font-size:12px;color:var(--bc-gray-400);margin-top:4px;">Days after a job completes, an automated email with a Trustpilot link goes to the customer. More reviews, better reputation, more repeat customers — all without lifting a finger.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,102,255,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">📦</div>
+        <div><strong style="font-size:13px;color:var(--bc-dark);">Smart Van Stock Alerts</strong><p style="font-size:12px;color:var(--bc-gray-400);margin-top:4px;">You asked about tracking engineer van stock — caps, plugs, essentials. BigChange alerts you when stock drops below a threshold so nothing runs out mid-job.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOFTWARE FOR LIFE -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-tag">Why BigChange</div>
+    <h2>A platform you won't outgrow</h2>
+    <p class="subtitle">You've already been through one software switch — you don't want to do it again in 18 months. Some systems are great when you're small, but the cracks show as you grow.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:24px;" class="reveal">
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <div style="font-size:28px;margin-bottom:16px;">🏗️</div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;">Built for Growth, Not Just Day One</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Some tools are designed for sole traders and teams of 3–5. They work brilliantly at that size — but the moment you add engineers, take on more contracts, or need deeper reporting, you hit a wall. BigChange scales from small teams right up to 100+ engineers without switching platform.</p>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <div style="font-size:28px;margin-bottom:16px;">🔧</div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;">Full Customisation — Not a Locked Template</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Your CP worksheets, your invoice templates, your job types, your quote formats — all fully customisable to how Oakleaf works. You're not forced into a rigid template where you can't change margins, line spacing, or field layout. You design it, we build it during onboarding.</p>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <div style="font-size:28px;margin-bottom:16px;">📍</div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;">Real Vehicle Tracking — Hardware, Not an App</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">App-based tracking is easy to turn off — your engineers proved that. BigChange uses hardwired trackers included free of charge. Can't be unplugged, dismissed, or left behind. That also powers travel cost calculations and customer ETA alerts.</p>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <div style="font-size:28px;margin-bottom:16px;">🇬🇧</div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;">UK-Based Support That Doesn't Disappear</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">BigChange's Road Crew team is based in our Leeds HQ. 24/7 phone support. No tickets. No offshore call centres. Your engineers can call us directly from the app without going through you first. That won't change — it's core to who we are.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" id="casestudies">
+  <div class="reveal">
+    <div class="section-tag">Don't Just Take Our Word For It</div>
+    <h2>Plumbing & heating businesses thriving with BigChange</h2>
+    <p class="subtitle">Companies just like Oakleaf who made the switch — and haven't looked back.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;" class="reveal">
+
+    <!-- Case Study 1: Celsius -->
+    <a href="https://www.bigchange.com/success-stories/maximising-bigchange-with-celsius-plumbing-and-heating" target="_blank" style="text-decoration:none;color:inherit;">
+      <div style="background:var(--bc-white);border-radius:var(--bc-radius);overflow:hidden;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 48px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 24px rgba(0,0,0,0.06)'">
+        <div style="height:200px;overflow:hidden;background:#f0f2f7;">
+          <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/67d9575c3721cf448b2ccc88_Celsius.jpeg" alt="Celsius Plumbing and Heating" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"/>
+        </div>
+        <div style="padding:24px;">
+          <div style="font-size:11px;font-weight:700;color:var(--bc-cyan);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Plumbing, Heating & HVAC</div>
+          <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;line-height:1.35;">Celsius Plumbing & Heating — From Frustration to Full Automation</h3>
+          <p style="font-size:13px;color:var(--bc-gray-600);line-height:1.55;">Moved to BigChange after their previous software couldn't keep up. Now automated quoting, workflows and reporting across the business. "The BigChange Road Crew support is excellent."</p>
+          <div style="margin-top:14px;font-size:12px;font-weight:700;color:var(--bc-blue);display:flex;align-items:center;gap:4px;">Read full story →</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Case Study 2: P Blackhall -->
+    <a href="https://www.bigchange.com/success-stories/bigchange-secures-sustainable-future-of-edinburghs-oldest-plumbing-company" target="_blank" style="text-decoration:none;color:inherit;">
+      <div style="background:var(--bc-white);border-radius:var(--bc-radius);overflow:hidden;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 48px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 24px rgba(0,0,0,0.06)'">
+        <div style="height:200px;overflow:hidden;background:#f0f2f7;">
+          <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/65aec09841958545b3bd83d3_65a10920424dada0465a0737_Blackhall_BigChange_03142_1200pixel.avif" alt="P Blackhall Plumbing and Heating" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"/>
+        </div>
+        <div style="padding:24px;">
+          <div style="font-size:11px;font-weight:700;color:var(--bc-cyan);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Plumbing, Heating & Electrical</div>
+          <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;line-height:1.35;">P Blackhall — Edinburgh's Oldest Plumbing Company Secures Its Future</h3>
+          <p style="font-size:13px;color:var(--bc-gray-600);line-height:1.55;">Replaced an outdated scheduling system with BigChange. Now using integrated CRM, tracking, customisable job sheets and automated ETA notifications across the business.</p>
+          <div style="margin-top:14px;font-size:12px;font-weight:700;color:var(--bc-blue);display:flex;align-items:center;gap:4px;">Read full story →</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Case Study 3: Plumbing & Gas Solutions -->
+    <a href="https://www.bigchange.com/success-stories/plumbing-gas-solutions-save-big-with-bigchange-fuel" target="_blank" style="text-decoration:none;color:inherit;">
+      <div style="background:var(--bc-white);border-radius:var(--bc-radius);overflow:hidden;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 48px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 24px rgba(0,0,0,0.06)'">
+        <div style="height:200px;overflow:hidden;background:#f0f2f7;">
+          <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/6746f9d4492d73074a50e333_1200pix_Document%20Name003.jpg" alt="Plumbing and Gas Solutions" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"/>
+        </div>
+        <div style="padding:24px;">
+          <div style="font-size:11px;font-weight:700;color:var(--bc-cyan);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Plumbing, Heating & HVAC</div>
+          <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;line-height:1.35;">Plumbing & Gas Solutions — Eliminating Errors & Saving Big</h3>
+          <p style="font-size:13px;color:var(--bc-gray-600);line-height:1.55;">Automation and seamless connection between mobile engineers and the back office improved efficiency, eliminated unpaid invoices, and reduced costs across 8,000+ jobs.</p>
+          <div style="margin-top:14px;font-size:12px;font-weight:700;color:var(--bc-blue);display:flex;align-items:center;gap:4px;">Read full story →</div>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="reveal">
+    <div class="section-tag">Your Account Team</div>
+    <h2>What happens next</h2>
+    <p class="subtitle">You've seen the back office. You've seen the engineer app. Now let's get everyone in the same room to get this over the line.</p>
+  </div>
+
+  <!-- Single Next Step -->
+  <div style="margin-bottom:40px;" class="reveal">
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:40px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);position:relative;overflow:hidden;max-width:720px;margin:0 auto;">
+      <div style="position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--bc-blue),var(--bc-cyan));border-radius:4px 0 0 4px;"></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));color:white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">→</div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--bc-blue);">Next Step</span>
+      </div>
+      <h3 style="font-size:20px;font-weight:700;color:var(--bc-dark);margin-bottom:12px;">Commercial proposal</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;margin-bottom:16px;">The product side is covered. Final step is a call to walk through the commercials, answer any remaining questions, and get a tailored proposal on the table.</p>
+    </div>
+  </div>
+
+  <div class="contact-section reveal">
+    <div class="contact-avatar">MF</div>
+    <div class="contact-info">
+      <h3>Matthew Fryer</h3>
+      <div class="contact-role">Account Executive — BigChange</div>
+      <div class="contact-details">
+        <span>📧 <a href="mailto:matthew.fryer@bigchange.com">matthew.fryer@bigchange.com</a></span>
+        <span>📞 <a href="tel:+447951081056">07951 081 056</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange" style="height:24px;opacity:0.4;margin-bottom:12px;" /><br>
+  This proposal was prepared exclusively for Oakleaf Heating. Confidential.
+</div>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const chartObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.bar-fill').forEach((bar, i) => {
+        setTimeout(() => bar.classList.add('animated'), i * 150);
+      });
+      chartObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.chart-container').forEach(el => chartObserver.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+});
+</script>
+
+</body>
+</html>
